@@ -1,5 +1,5 @@
 import { usePrevisao } from "@/hooks/usePrevisao";
-import { ROTA } from "@/data/rota";
+import { ROTA } from "@/data/rotas";
 import EstadoBadge from "../components/EstadoBadge";
 import Carregando from "../components/Carregando";
 import EstadoVazio from "../components/EstadoVazio";
