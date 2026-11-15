@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { previsaoHoraria } from "@/services/previsao";
 import { indiceCalor, nivelPorIndice } from "@/lib/calor";
-import { ROTA } from "@/data/rota";
+import { ROTA } from "@/data/rotas";
 
 // Data de amanhã no formato "2026-11-14"
 function dataDeAmanha() {
