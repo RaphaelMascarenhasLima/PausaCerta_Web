@@ -1,54 +1,40 @@
-import { useState, useEffect } from "react";
-import { equipesSimuladas } from "@/data/simulado";
+import { useEquipes } from "@/hooks/useEquipes";
 
-// Quanto maior o número, mais perigoso. Usado para ordenar.
-const PESO = { PERIGO: 4, CRITICO: 3, ATENCAO: 2, FALHA_SENSOR: 1, NORMAL: 0 };
+// Limite de minutos sem pausa do regime de exemplo do guia (maxSemPausaCritico)
+const LIMITE_PAUSA = 50;
 
-// Devolve uma cópia da lista, com os mais perigosos primeiro
-function ordenarPorRisco(lista) {
-  const copia = [...lista];
-  copia.sort((a, b) => PESO[b.estado] - PESO[a.estado]);
-  return copia;
-}
+export function useRelatorio() {
+  // reaproveita o hook que já busca e ordena as equipes
+  const { equipes, status } = useEquipes();
 
-export function useEquipes(intervaloMs = 30000) {
-  const [equipes, setEquipes] = useState([]);
-  // status: "carregando", "ao-vivo" ou "simulado"
-  const [status, setStatus] = useState("carregando");
-
-  useEffect(() => {
-    // ativo evita mexer no estado depois que o componente saiu da tela
-    let ativo = true;
-
-    async function carregar() {
-      try {
-        const resposta = await fetch("/api/orion");
-        if (!resposta.ok) {
-          throw new Error("Orion fora do ar");
-        }
-        const dados = await resposta.json();
-        if (ativo) {
-          setEquipes(ordenarPorRisco(dados));
-          setStatus("ao-vivo");
-        }
-      } catch (erro) {
-        // plano B: se der qualquer erro, usa os dados simulados
-        if (ativo) {
-          setEquipes(ordenarPorRisco(equipesSimuladas));
-          setStatus("simulado");
-        }
-      }
+  // Uma linha por EQUIPE. Nunca por pessoa.
+  const linhas = equipes.map((e) => {
+    // A equipe passou do limite do regime sem parar?
+    let emAtraso = 0;
+    if (e.minutosSemPausa >= LIMITE_PAUSA) {
+      emAtraso = 1;
     }
 
-    carregar(); // busca já na primeira vez
-    const id = setInterval(carregar, intervaloMs); // e repete a cada 30 s
-
-    // limpeza: quando sair da tela, para o relógio
-    return () => {
-      ativo = false;
-      clearInterval(id);
+    return {
+      id: e.id,
+      codigo: e.id.replace("EquipeCampo:", ""),
+      estado: e.estado,
+      minutosSemPausa: e.minutosSemPausa,
+      pausasRealizadas: e.pausasHoje,
+      pausasRecomendadas: e.pausasHoje + emAtraso,
     };
-  }, [intervaloMs]);
+  });
 
-  return { equipes, status };
+  // Quantas equipes há em cada estado e o total de pausas
+  const contagem = { NORMAL: 0, ATENCAO: 0, CRITICO: 0, PERIGO: 0, FALHA_SENSOR: 0 };
+  let totalRealizadas = 0;
+  let totalRecomendadas = 0;
+
+  linhas.forEach((l) => {
+    contagem[l.estado] = contagem[l.estado] + 1;
+    totalRealizadas = totalRealizadas + l.pausasRealizadas;
+    totalRecomendadas = totalRecomendadas + l.pausasRecomendadas;
+  });
+
+  return { linhas, contagem, totalRealizadas, totalRecomendadas, status };
 }
