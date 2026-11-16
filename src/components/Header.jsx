@@ -6,10 +6,8 @@ import logo from "@/assets/logo-pausa-certa-web.png";
 const ITENS = [
   { texto: "Painel", caminho: "/" },
   { texto: "Pontos de apoio", caminho: "/pontos" },
-  { texto: "Equipes e regimes", caminho: "/equipes" },
   { texto: "Previsão", caminho: "/previsao" },
   { texto: "Relatório", caminho: "/relatorio" },
-  { texto: "Sinais de alerta", caminho: "/alerta" },
 ];
 
 export default function Header({ titulo }) {
