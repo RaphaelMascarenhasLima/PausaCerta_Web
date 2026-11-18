@@ -11,8 +11,8 @@
 | **Como funciona**          | Uma estação com ESP32 no caminhão mede o calor (ar, umidade, globo negro e sol), calcula o índice de calor e acende um semáforo na traseira, visível para os coletores, com a ação no display da cabine. O botão de pausa registra as pausas da equipe e o sensor do galão avisa a reposição de água antes de acabar. A empresa acompanha cada equipe num painel web e recebe um relatório semanal |
 | **Indicador de impacto**   | Pausas recomendadas × pausas realizadas por equipe e por turno; minutos em estado CRÍTICO ou PERIGO sem pausa; rotas concluídas por turno antes e depois das pausas organizadas                                                                                                                                                                                                                    |
 | **ODS conectados**         | ODS 8 (8.8, trabalho seguro) · ODS 3 (3.9 e 3.d, saúde) · ODS 13 (13.1, adaptação ao clima) · ODS 10 (redução das desigualdades)                                                                                                                                                                                                                                                                   |
-| **Link do repositório**    | >>> https://github.com/RaphaelMascarenhasLima/GS_Front_Web_2.git (LUGAR 1) <<<                                                                                                                                                                                                                                                                                                                     |
-| **Link do deploy**         | >>> https://gs-front-web-2.vercel.app (LUGAR 2) <<<                                                                                                                                                                                                                                                                                                                                                |
+| **Link do repositório**    | >>> https://github.com/RaphaelMascarenhasLima/GS_Front_Web_2.git <<<                                                                                                                                                                                                                                                                                                                     |
+| **Link do deploy**         | >>> https://gs-front-web-2.vercel.app <<<                                                                                                                                                                                                                                                                                                                                                |
 
 As falas e os primeiros nomes do Sandro e do Jackson (garis da coleta, entrevistados em 9/11/2026) são usados com autorização deles. Sobrenome, empresa e local não são divulgados.
 
@@ -83,8 +83,8 @@ Nenhum dado pessoal real é usado.
 
 1. Clone o repositório e entre na pasta:
    ```bash
-   git clone >>> https://github.com/RaphaelMascarenhasLima/GS_Front_Web_2.git (LUGAR 3) <<<
-   cd >>> GS_Front_Web_2 (LUGAR 4) <<<
+   git clone >>> https://github.com/RaphaelMascarenhasLima/GS_Front_Web_2.git <<<
+   cd >>> GS_Front_Web_2 <<<
    ```
 2. Instale as dependências:
    ```bash
